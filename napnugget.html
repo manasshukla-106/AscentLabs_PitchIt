@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NapNugget — Sleep like a snack.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --nugget-gold: #f5c542;
+      --nugget-brown: #d48806;
+      --crust-brown: #8b5a2b;
+      --lavender: #b57edc;
+      --dark: #1a1a2e;
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --max-width: 1100px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--dark);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* --- Header / Nav --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(26, 26, 46, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.5px;
+      color: var(--nugget-gold);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e5e7eb;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--nugget-gold);
+    }
+
+    .menu-btn {
+      display: block;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      padding: 6rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.12), transparent 60%),
+                  linear-gradient(180deg, var(--dark) 0%, #0f0f1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.15), transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      background: linear-gradient(to bottom, #fff 60%, var(--nugget-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      background: var(--nugget-gold);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(245, 197, 66, 0.4);
+      background: #f6d16e;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--nugget-gold);
+      color: var(--nugget-gold);
+    }
+
+    /* --- Section Header --- */
+    .section {
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .section-header p {
+      color: #94a3b8;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--nugget-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- Features Grid --- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--nugget-gold);
+      transform: scaleY(0);
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 197, 66, 0.4);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    .feature-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .feature-card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* --- Pricing --- */
+    .pricing {
+      background: #0f0f1a;
+    }
+
+    .pricing-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--nugget-gold);
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.08), rgba(212, 136, 6, 0.05));
+      transform: scale(1.02);
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--nugget-gold);
+      color: var(--dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 1rem 0 0.5rem;
+      color: #fff;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .pricing-card ul {
+      margin: 2rem 0;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .pricing-card li {
+      padding: 0.6rem 0;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .pricing-card li::before {
+      content: "✓ ";
+      color: var(--nugget-gold);
+      font-weight: 800;
+      margin-right: 0.5rem;
+    }
+
+    /* --- Testimonials --- */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 197, 66, 0.3);
+    }
+
+    .quote {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--nugget-brown), var(--crust-brown));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .author-info h4 {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .author-info span {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #0d0d15;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4rem 1.5rem 2rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-col li a {
+      color: #94a3b8;
+      transition: color 0.2s;
+    }
+
+    .footer-col li a:hover {
+      color: var(--nugget-gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* --- Responsive --- */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: none;
+      }
+
+      .features {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .testimonials {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .testimonials {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Mobile button alignment fix */
+    @media (max-width: 480px) {
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 85%;
+        margin: 0.5rem 0;
+      }
+      .btn-outline {
+        margin-top: 0.5rem;
+        width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container">
+      <div class="logo">NapNugget</div>
+      <button class="menu-btn" aria-label="Toggle menu">☰</button>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="tag">New arrival · Limited batch</span>
+      <h1>Sleep like a snack.</h1>
+      <p>The world’s first chicken nugget–shaped neck pillow with built-in lavender scent diffusion. Nap in comfort, wake up smelling like calm.</p>
+      <button class="btn">Get Your Nugget</button>
+      <button class="btn btn-outline">Watch it squish</button>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Why it works</span>
+        <h2>Three reasons your neck will thank you</h2>
+        <p>Engineered for naps, designed for giggles.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature-card">
+          <span class="feature-icon">🍗</span>
+          <h3>Nugget-shaped memory foam</h3>
+          <p>Ergonomic cradle that hugs your neck like a golden-brown classic. Support where it counts, crunch where it doesn’t.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">🌿</span>
+          <h3>Lavender scent diffuser</h3>
+          <p>Squeeze the nugget to release a whisper of calming lavender. Sleep faster, dream deeper, smell better than your pillow.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">🧺</span>
+          <h3>Machine-washable breading</h3>
+          <p>The faux-breading sleeve zips off and goes straight in the wash. Because even snacks need laundry day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Simple pricing</span>
+        <h2>One nugget. One price.</h2>
+        <p>No subscriptions. No mystery fees. Just snack-sized comfort.</p>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="badge">Most popular</div>
+        <h3>The Classic Nugget</h3>
+        <div class="price">$24<span>.99</span></div>
+        <p style="color:#94a3b8; margin-bottom:2rem;">One nap, forever.</p>
+        <ul>
+          <li>1× NapNugget pillow</li>
+          <li>Lavender scent pod (3-month supply)</li>
+          <li>Removable washable breading sleeve</li>
+          <li>Free sticker sheet: “I napped like a snack”</li>
+        </ul>
+        <br />
+        <button class="btn" style="width:100%;">Add to cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">What people are saying</span>
+        <h2>Real naps. Real reviews.</h2>
+        <p>Completely made up, but emotionally valid.</p>
+      </div>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <p class="quote">“I took this on a red-eye and slept through turbulence. My seatmate asked where they could buy one. I said ‘nowhere’ and kept squeezing.”</p>
+          <div class="author">
+            <div class="author-avatar">JS</div>
+            <div class="author-info">
+              <h4>Jenna S.</h4>
+              <span>Frequent flyer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <p class="quote">“My cat tried to eat it. That’s either a design flaw or the highest compliment.”</p>
+          <div class="author">
+            <div class="author-avatar">MR</div>
+            <div class="author-info">
+              <h4>Marcus R.</h4>
+              <span>Cat owner</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <p class="quote">“Best $24.99 I’ve spent on something that looks like fast food but isn’t edible.”</p>
+          <div class="author">
+            <div class="author-avatar">AL</div>
+            <div class="author-info">
+              <h4>Priya L.</h4>
+              <span>Remote worker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>NapNugget</h4>
+          <p style="color:#94a3b8; font-size:0.85rem;">Sleep like a snack.™</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#pricing">Buy NapNugget</a></li>
+            <li><a href="#">Scent refills</a></li>
+            <li><a href="#">Merch</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 NapNugget Industries. Fictional product for college assignment. No chickens were harmed.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
