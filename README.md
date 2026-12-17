@@ -11,8 +11,6 @@ This is a landing page for the fictional "NapNugget" product - a wearable chicke
 ## Screenshot
 <img width="1895" height="851" alt="Screenshot 2026-12-07 113133" src="https://github.com/user-attachments/assets/9235ca65-eb4e-4387-b890-572460d90dfd" />
 
-## Technologies used
-- HTML5
-- CSS3 (Flexbox, Grid)
-- Responsive design with media queries
-- CSS animations for hover effects
+## License
+
+MIT License – feel free to fork, modify, and share!
