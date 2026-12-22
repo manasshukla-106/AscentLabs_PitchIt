@@ -1,4 +1,4 @@
-## PitchIt - NapNugget
+## NapNugget
 
 ## What it does
 This is a landing page for the fictional "NapNugget" product - a wearable chicken nugget-shaped neck pillow with lavender scent diffusion for better naps. This page showcases the product's key features, pricing, and testimonials.
